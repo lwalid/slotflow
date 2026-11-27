@@ -4,4 +4,11 @@ version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
     "fastapi[standar,standard]>=0.162.0",
+    "mcp[dev]>=2.3.0",
+    "pandas>=3.1.1",
+]
+
+[dependency-groups]
+dev = [
+    "ipython>=9.18.1",
 ]
