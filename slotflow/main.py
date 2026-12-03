@@ -1,6 +1,5 @@
 from fastapi import FastAPI
 import  uvicorn
-import os
 
 app = FastAPI(description='app to manage reservation')
 
