@@ -2,6 +2,7 @@ from fastapi import FastAPI
 
 app = FastAPI()
 
-@app.get('/')
+
+@app.get("/")
 def welcome():
-    return 'Bonjour tout le monde marhba'
+    return "Bonjour tout le monde marhba"
