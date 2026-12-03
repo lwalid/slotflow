@@ -31,6 +31,7 @@ jobs:
       - name: Check formatting
         run: uv run ruff format --check .
   test:
+    needs: lint
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
