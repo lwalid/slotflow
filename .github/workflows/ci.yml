@@ -30,7 +30,7 @@ jobs:
 
       - name: Check formatting
         run: uv run ruff format --check .
-  test:
+  unit-test:
     needs: lint
     runs-on: ubuntu-latest
     steps:
