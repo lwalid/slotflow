@@ -35,3 +35,15 @@ jobs:
       - name: Logout
         if: always()
         run: docker logout
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SCALINGO_SSH }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+      - name: Deploy to Scalingo
+        run: |
+          git remote add scalingo git@ssh.osc-fr1.scalingo.com:slotflow-back.git
+          git push scalingo HEAD:main
