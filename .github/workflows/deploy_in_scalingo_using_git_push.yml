@@ -1,11 +1,11 @@
 name: Build and Push Docker Image
 
 on:
-  push:
-    branches:
-      - main
-      - master
-      - dev
+  workflow_run:
+    workflows: [ "ci" ]
+    types: [ completed ]
+    branches: [ master ]
+
 
 jobs:
   docker:
